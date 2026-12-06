@@ -1,0 +1,235 @@
+{
+  "id": "f4e3d6fd-74ef-4bb5-a32c-9200e3cf83e0",
+  "name": "Desafio 02 - 03 - Consulta de protocolo",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "bc23ef77-98cc-44ac-919e-1a2ed1faf630",
+      "name": "Entrada de outro workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const value = $json.protocolo || ($json.query && $json.query.protocolo); const protocolo = String(value || '').trim(); if (!protocolo) throw new Error('O protocolo não foi informado.'); return { json: { protocolo } };"
+      },
+      "id": "fe952ea6-c267-4828-aa99-f12d9f72c23a",
+      "name": "Normalizar protocolo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        480,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "demandas",
+          "mode": "name"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "protocolo",
+              "condition": "eq",
+              "keyValue": "={{ $json.protocolo }}"
+            }
+          ]
+        },
+        "returnAll": false,
+        "limit": 1,
+        "options": {}
+      },
+      "id": "7ff7412e-2be2-4e32-a7f3-6696b6898e29",
+      "name": "Buscar demanda",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        740,
+        300
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "conditions": [
+            {
+              "id": "7d0de65b-2e6b-4c3a-a535-440221514711",
+              "leftValue": "={{ Boolean($json.protocolo) }}",
+              "rightValue": true,
+              "operator": {
+                "type": "boolean",
+                "operation": "true"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "d8144f28-1292-4395-8995-8a5c3889f21c",
+      "name": "Demanda localizada?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        980,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const d = $json; return [{ json: { localizado: true, protocolo: d.protocolo, situacao: d.situacao, setor: d.setor, prazo: d.prazo, recebido_em: d.recebido_em, registrado_em: d.registrado_em } }];"
+      },
+      "id": "d19580af-18dd-43b4-81d0-8d5e0abc56f3",
+      "name": "Filtrar campos da demanda",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1240,
+        200
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "escalonamentos",
+          "mode": "name"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "protocolo",
+              "condition": "eq",
+              "keyValue": "={{ $items('Normalizar protocolo')[0].json.protocolo }}"
+            }
+          ]
+        },
+        "returnAll": false,
+        "limit": 1,
+        "options": {}
+      },
+      "id": "507be046-223b-42ca-95bb-c0be1530a3b4",
+      "name": "Buscar escalonamento",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1240,
+        420
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const row = $json.protocolo ? $json : null; const protocolo = $items('Normalizar protocolo')[0].json.protocolo; return [{ json: row ? { localizado: true, protocolo: row.protocolo, situacao: row.situacao, setor: row.setor, prazo: row.prazo, criado_em: row.criado_em } : { localizado: false, protocolo, mensagem: 'Protocolo não localizado.' } }];"
+      },
+      "id": "64c6ea98-c9ef-44cb-a12d-426ae2bf3925",
+      "name": "Filtrar campos do escalonamento",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1500,
+        420
+      ]
+    }
+  ],
+  "connections": {
+    "Entrada de outro workflow": {
+      "main": [
+        [
+          {
+            "node": "Normalizar protocolo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar protocolo": {
+      "main": [
+        [
+          {
+            "node": "Buscar demanda",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar demanda": {
+      "main": [
+        [
+          {
+            "node": "Demanda localizada?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Demanda localizada?": {
+      "main": [
+        [
+          {
+            "node": "Filtrar campos da demanda",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Buscar escalonamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Buscar escalonamento": {
+      "main": [
+        [
+          {
+            "node": "Filtrar campos do escalonamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Cuiaba",
+    "errorWorkflow": "dfff9cbb-53e8-4908-9fa5-931f83e5bb57"
+  },
+  "versionId": "7159c784-5736-44d0-9ac7-d0ed181b9c9b",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

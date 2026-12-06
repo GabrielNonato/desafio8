@@ -1,0 +1,295 @@
+{
+  "name": "Desafio 02 - 00 - Provisionar tabelas",
+  "id": "0b15c4aa-2432-45e8-a002-295204530a33",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "e3f2d955-a9bd-4c43-b30d-7fb8a4c18b60",
+      "name": "Iniciar provisionamento",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "demandas",
+        "columns": {
+          "column": [
+            {
+              "name": "protocolo",
+              "type": "string"
+            },
+            {
+              "name": "id_externo",
+              "type": "string"
+            },
+            {
+              "name": "canal",
+              "type": "string"
+            },
+            {
+              "name": "nome",
+              "type": "string"
+            },
+            {
+              "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "telefone",
+              "type": "string"
+            },
+            {
+              "name": "assunto",
+              "type": "string"
+            },
+            {
+              "name": "texto_original",
+              "type": "string"
+            },
+            {
+              "name": "categoria",
+              "type": "string"
+            },
+            {
+              "name": "prioridade",
+              "type": "string"
+            },
+            {
+              "name": "municipio",
+              "type": "string"
+            },
+            {
+              "name": "numero_processo",
+              "type": "string"
+            },
+            {
+              "name": "setor",
+              "type": "string"
+            },
+            {
+              "name": "prazo",
+              "type": "string"
+            },
+            {
+              "name": "resumo",
+              "type": "string"
+            },
+            {
+              "name": "situacao",
+              "type": "string"
+            },
+            {
+              "name": "resposta",
+              "type": "string"
+            },
+            {
+              "name": "resposta_gerada",
+              "type": "string"
+            },
+            {
+              "name": "revisao_aprovada",
+              "type": "boolean"
+            },
+            {
+              "name": "escalonado",
+              "type": "boolean"
+            },
+            {
+              "name": "motivo_escalonamento",
+              "type": "string"
+            },
+            {
+              "name": "tokens_classificacao",
+              "type": "number"
+            },
+            {
+              "name": "tokens_resposta",
+              "type": "number"
+            },
+            {
+              "name": "tokens_revisao",
+              "type": "number"
+            },
+            {
+              "name": "tokens_total",
+              "type": "number"
+            },
+            {
+              "name": "confianca",
+              "type": "number"
+            },
+            {
+              "name": "recebido_em",
+              "type": "string"
+            },
+            {
+              "name": "registrado_em",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "e5039c30-75c4-4086-9cc3-ae5383b2013e",
+      "name": "Criar tabela demandas",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "escalonamentos",
+        "columns": {
+          "column": [
+            {
+              "name": "protocolo",
+              "type": "string"
+            },
+            {
+              "name": "origem",
+              "type": "string"
+            },
+            {
+              "name": "prioridade",
+              "type": "string"
+            },
+            {
+              "name": "motivo",
+              "type": "string"
+            },
+            {
+              "name": "resumo",
+              "type": "string"
+            },
+            {
+              "name": "contato",
+              "type": "string"
+            },
+            {
+              "name": "sessao",
+              "type": "string"
+            },
+            {
+              "name": "setor",
+              "type": "string"
+            },
+            {
+              "name": "situacao",
+              "type": "string"
+            },
+            {
+              "name": "prazo",
+              "type": "string"
+            },
+            {
+              "name": "criado_em",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "4c11bb38-d8c6-40fc-813e-9af45134bcf5",
+      "name": "Criar tabela escalonamentos",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        760,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "falhas",
+        "columns": {
+          "column": [
+            {
+              "name": "workflow",
+              "type": "string"
+            },
+            {
+              "name": "no",
+              "type": "string"
+            },
+            {
+              "name": "mensagem",
+              "type": "string"
+            },
+            {
+              "name": "execucao_id",
+              "type": "string"
+            },
+            {
+              "name": "ocorrido_em",
+              "type": "string"
+            }
+          ]
+        }
+      },
+      "id": "6f35d3ea-4f4f-4e31-b611-800f07abbb65",
+      "name": "Criar tabela falhas",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1020,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Iniciar provisionamento": {
+      "main": [
+        [
+          {
+            "node": "Criar tabela demandas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Criar tabela demandas": {
+      "main": [
+        [
+          {
+            "node": "Criar tabela escalonamentos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Criar tabela escalonamentos": {
+      "main": [
+        [
+          {
+            "node": "Criar tabela falhas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Cuiaba"
+  },
+  "versionId": "37d99888-9445-4e32-a50b-792bd64fe8d4",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

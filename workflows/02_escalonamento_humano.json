@@ -1,0 +1,129 @@
+{
+  "id": "ed23aef2-145e-4d86-b9b4-cab94a616f0f",
+  "name": "Desafio 02 - 02 - Escalonamento humano",
+  "nodes": [
+    {
+      "parameters": {
+        "inputSource": "passthrough"
+      },
+      "id": "2e531a68-b599-48fd-9340-3408bcba76c7",
+      "name": "Entrada de outro workflow",
+      "type": "n8n-nodes-base.executeWorkflowTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const d = $json; const now = new Date(); const stamp = now.toISOString().slice(0, 10).replaceAll('-', ''); const protocolo = d.protocolo || `SEMA-${stamp}-${Math.floor(10000 + Math.random() * 90000)}`; const prioridade = String(d.prioridade || 'NORMAL').toUpperCase(); const prazo = prioridade === 'URGENTE' ? 'até 2 horas' : 'até 5 dias úteis'; return { json: { ...d, protocolo, prioridade, prazo, situacao: 'AGUARDANDO ATENDIMENTO', criado_em: now.toISOString(), motivo: d.motivo || d.motivo_escalonamento || 'Solicitação de atendimento humano' } };"
+      },
+      "id": "64ed6da9-dd14-44b3-b024-504411789305",
+      "name": "Preparar registro de escalonamento",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "value": "escalonamentos",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "protocolo": "={{ $json.protocolo }}",
+            "origem": "={{ $json.origem || 'demanda' }}",
+            "prioridade": "={{ $json.prioridade }}",
+            "motivo": "={{ $json.motivo }}",
+            "resumo": "={{ $json.resumo || '' }}",
+            "contato": "={{ $json.contato || '' }}",
+            "sessao": "={{ $json.sessao || '' }}",
+            "setor": "={{ $json.setor || 'Ouvidoria Setorial' }}",
+            "situacao": "AGUARDANDO ATENDIMENTO",
+            "prazo": "={{ $json.prazo }}",
+            "criado_em": "={{ $json.criado_em }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "f59b8aa2-c744-4bb5-bd44-9b881ff2ac0e",
+      "name": "Gravar na fila humana",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        760,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const d = $items('Preparar registro de escalonamento')[0].json; return [{ json: { ...d, protocolo: d.protocolo, situacao: d.situacao, setor: d.setor || 'Ouvidoria Setorial', prazo: d.prazo, escalonado: true } }];"
+      },
+      "id": "c0cd3bcc-6f9c-4813-906c-360a24504160",
+      "name": "Devolver protocolo e prazo",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1020,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Entrada de outro workflow": {
+      "main": [
+        [
+          {
+            "node": "Preparar registro de escalonamento",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Preparar registro de escalonamento": {
+      "main": [
+        [
+          {
+            "node": "Gravar na fila humana",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Gravar na fila humana": {
+      "main": [
+        [
+          {
+            "node": "Devolver protocolo e prazo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Cuiaba",
+    "errorWorkflow": "dfff9cbb-53e8-4908-9fa5-931f83e5bb57"
+  },
+  "versionId": "c4c98ea0-7ba8-4ac7-a734-e10d5bed4767",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

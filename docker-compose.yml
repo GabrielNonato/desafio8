@@ -1,0 +1,27 @@
+services:
+  n8n:
+    image: n8nio/n8n:2.42.5
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:5678:5678"
+    environment:
+      N8N_HOST: localhost
+      N8N_PORT: 5678
+      N8N_PROTOCOL: http
+      N8N_USER_FOLDER: /home/node
+      N8N_ENCRYPTION_KEY: ${N8N_ENCRYPTION_KEY:?Configure N8N_ENCRYPTION_KEY no arquivo .env}
+      GENERIC_TIMEZONE: America/Cuiaba
+      TZ: America/Cuiaba
+      EXECUTIONS_DATA_SAVE_ON_SUCCESS: all
+      EXECUTIONS_DATA_SAVE_ON_ERROR: all
+      EXECUTIONS_DATA_PRUNE: "true"
+      EXECUTIONS_DATA_MAX_AGE: 168
+      EXECUTIONS_DATA_PRUNE_MAX_COUNT: 5000
+    volumes:
+      - n8n_data:/home/node/.n8n
+      - ./exemplos/documentos:/home/node/.n8n-files/desafio02/documentos:ro
+      - ./workflows:/home/node/.n8n-files/desafio02/workflows:ro
+      - ./n8n_files:/home/node/.n8n-files/desafio02/relatorios
+
+volumes:
+  n8n_data:

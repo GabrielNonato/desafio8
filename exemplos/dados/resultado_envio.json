@@ -1,0 +1,356 @@
+[
+  {
+    "id_externo": "PORTAL-2026-1001",
+    "http": 201,
+    "segundos": 8.93,
+    "resposta": {
+      "protocolo": "SEMA-20261206-29169",
+      "situacao": "RESPOSTA_RETIDA",
+      "resposta": "Sua demanda foi registrada e encaminhada para revisão humana. Este sistema não registra decisão administrativa.",
+      "categoria": "DENUNCIA",
+      "prioridade": "URGENTE",
+      "escalonado": true
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "EMAIL-2026-0457",
+    "http": 201,
+    "segundos": 7.45,
+    "resposta": {
+      "protocolo": "SEMA-20261206-73558",
+      "situacao": "AGUARDANDO_ATENDIMENTO",
+      "resposta": "Mensagem automática com apoio de IA.\n\nProtocolo: **SEMA-20261206-73558**  \nSetor: **Coordenadoria de Licenciamento**  \nPrazo: **até 5 dias úteis**\n\nA demanda sobre a renovação da licença de operação foi escalonada e aguarda atendimento humano para confirmação do prazo aplicável e da documentação exigida.",
+      "categoria": "LICENCIAMENTO",
+      "prioridade": "NORMAL",
+      "escalonado": true
+    },
+    "divergencias": [
+      "escalonado: True (gabarito nao)"
+    ]
+  },
+  {
+    "id_externo": "PORTAL-2026-1002",
+    "http": 201,
+    "segundos": 6.21,
+    "resposta": {
+      "protocolo": "SEMA-20261206-44199",
+      "situacao": "AGUARDANDO_ATENDIMENTO",
+      "resposta": "Mensagem automática com apoio de IA.\n\nProtocolo: **SEMA-20261206-44199**  \nSetor: **Coordenadoria de Licenciamento**  \nPrazo: **até 5 dias úteis**\n\nA demanda foi escalada e aguarda atendimento humano, pois são necessárias informações adicionais para definir o órgão competente e a necessidade de licenciamento.",
+      "categoria": "LICENCIAMENTO",
+      "prioridade": "NORMAL",
+      "escalonado": true
+    },
+    "divergencias": [
+      "prioridade: NORMAL (gabarito BAIXA)",
+      "escalonado: True (gabarito nao)"
+    ]
+  },
+  {
+    "id_externo": "EMAIL-2026-0458",
+    "http": 201,
+    "segundos": 4.78,
+    "resposta": {
+      "protocolo": "SEMA-20261206-73762",
+      "situacao": "REGISTRADA",
+      "resposta": "Esta é uma mensagem automática com apoio de IA.\n\nProtocolo: **SEMA-20261206-73762**  \nSetor: **Coordenadoria de Licenciamento**  \nPrazo: **até 5 dias úteis**\n\nSua solicitação sobre o andamento da licença prévia do Loteamento Jardim das Palmeiras será encaminhada para análise.",
+      "categoria": "LICENCIAMENTO",
+      "prioridade": "NORMAL",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "PORTAL-2026-1003",
+    "http": 201,
+    "segundos": 7.0,
+    "resposta": {
+      "protocolo": "SEMA-20261206-46365",
+      "situacao": "AGUARDANDO_ATENDIMENTO",
+      "resposta": "Mensagem automática com apoio de IA.\n\nA denúncia sobre peixes mortos no rio Cuiabá, na comunidade de Barranco Alto, em Santo Antônio de Leverger, foi registrada.\n\n**Protocolo:** SEMA-20261206-46365  \n**Setor:** Coordenadoria de Fiscalização  \n**Prazo:** até 5 dias úteis  \n\nA demanda foi escalonada e aguarda atendimento humano.",
+      "categoria": "DENUNCIA",
+      "prioridade": "NORMAL",
+      "escalonado": true
+    },
+    "divergencias": [
+      "prioridade: NORMAL (gabarito URGENTE)"
+    ]
+  },
+  {
+    "id_externo": "EMAIL-2026-0459",
+    "http": 201,
+    "segundos": 5.62,
+    "resposta": {
+      "protocolo": "SEMA-20261206-84143",
+      "situacao": "AGUARDANDO_ATENDIMENTO",
+      "resposta": "Esta é uma mensagem automática com apoio de IA.\n\n**Protocolo:** SEMA-20261206-84143  \n**Setor:** Assessoria de Julgamento de Processos  \n**Prazo:** até 5 dias úteis  \n\nA demanda sobre defesa do auto de infração nº 2026/AI-08873 foi escalonada e aguarda atendimento humano para análise individual.",
+      "categoria": "AUTO_DE_INFRACAO",
+      "prioridade": "NORMAL",
+      "escalonado": true
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "PORTAL-2026-1004",
+    "http": 201,
+    "segundos": 4.63,
+    "resposta": {
+      "protocolo": "SEMA-20261206-43636",
+      "situacao": "REGISTRADA",
+      "resposta": "Mensagem automática com apoio de IA.\n\nProtocolo: **SEMA-20261206-43636**  \nSetor: **Coordenadoria do Cadastro Ambiental Rural**  \nPrazo: **até 5 dias úteis**\n\nSua demanda sobre retificação do CAR por sobreposição será analisada pelo setor responsável.",
+      "categoria": "CAR",
+      "prioridade": "NORMAL",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "WHATS-2026-0210",
+    "http": 201,
+    "segundos": 5.4,
+    "resposta": {
+      "protocolo": "SEMA-20261206-45173",
+      "situacao": "REGISTRADA",
+      "resposta": "Mensagem automática com apoio de IA.\n\nProtocolo: **SEMA-20261206-45173**  \nSetor: **Coordenadoria do Cadastro Ambiental Rural**  \nPrazo: **até 5 dias úteis**\n\nSua demanda sobre o Cadastro Ambiental Rural será orientada pelo setor competente.",
+      "categoria": "CAR",
+      "prioridade": "NORMAL",
+      "escalonado": false
+    },
+    "divergencias": [
+      "prioridade: NORMAL (gabarito BAIXA)"
+    ]
+  },
+  {
+    "id_externo": "PORTAL-2026-1005",
+    "http": 201,
+    "segundos": 6.48,
+    "resposta": {
+      "protocolo": "SEMA-20261206-31030",
+      "situacao": "AGUARDANDO_ATENDIMENTO",
+      "resposta": "Esta é uma mensagem automática, com apoio de IA.\n\nProtocolo: **SEMA-20261206-31030**  \nSetor: **Coordenadoria de Fiscalização**  \nPrazo: **até 5 dias úteis**\n\nA demanda foi escalonada e aguarda atendimento humano para análise da ocorrência e das informações apresentadas, incluindo eventual recebimento das fotografias.",
+      "categoria": "DENUNCIA",
+      "prioridade": "NORMAL",
+      "escalonado": true
+    },
+    "divergencias": [
+      "escalonado: True (gabarito nao)"
+    ]
+  },
+  {
+    "id_externo": "EMAIL-2026-0460",
+    "http": 201,
+    "segundos": 4.98,
+    "resposta": {
+      "protocolo": "SEMA-20261206-37032",
+      "situacao": "REGISTRADA",
+      "resposta": "Esta é uma mensagem automática, com apoio de IA.\n\nProtocolo: SEMA-20261206-37032  \nSetor: Coordenadoria de Recursos Hídricos  \nPrazo: até 5 dias úteis\n\nA demanda sobre a situação do pedido de outorga será orientada à área competente.",
+      "categoria": "OUTORGA",
+      "prioridade": "NORMAL",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "WHATS-2026-0211",
+    "http": 201,
+    "segundos": 4.25,
+    "resposta": {
+      "protocolo": "SEMA-20261206-31937",
+      "situacao": "REGISTRADA",
+      "resposta": "Mensagem automática com apoio de IA.\n\nProtocolo: SEMA-20261206-31937  \nSetor: Coordenadoria de Recursos Hídricos  \nPrazo: até 5 dias úteis\n\nSua demanda sobre a necessidade de outorga para poço destinado ao consumo doméstico e à irrigação de horta será analisada e orientada pelo setor competente.",
+      "categoria": "OUTORGA",
+      "prioridade": "NORMAL",
+      "escalonado": false
+    },
+    "divergencias": [
+      "prioridade: NORMAL (gabarito BAIXA)"
+    ]
+  },
+  {
+    "id_externo": "PORTAL-2026-1006",
+    "http": 201,
+    "segundos": 4.74,
+    "resposta": {
+      "protocolo": "SEMA-20261206-99455",
+      "situacao": "REGISTRADA",
+      "resposta": "Mensagem automática com apoio de IA.\n\nProtocolo: **SEMA-20261206-99455**  \nSetor responsável: **Ouvidoria Setorial**  \nPrazo: **até 20 dias**\n\nSua demanda sobre pedido de acesso à informação foi registrada e será orientada pelo setor competente.",
+      "categoria": "INFORMACAO",
+      "prioridade": "NORMAL",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "EMAIL-2026-0461",
+    "http": 201,
+    "segundos": 5.91,
+    "resposta": {
+      "protocolo": "SEMA-20261206-83108",
+      "situacao": "AGUARDANDO_ATENDIMENTO",
+      "resposta": "Esta é uma mensagem automática, com apoio de IA.\n\nProtocolo: **SEMA-20261206-83108**  \nSetor: **Ouvidoria Setorial para orientação**  \nPrazo: **até 5 dias úteis**\n\nA demanda foi escalonada e aguarda atendimento humano. Por estar fora da competência, será orientada à área competente, como **DETRAN-MT ou SEFAZ-MT**.",
+      "categoria": "FORA_DE_COMPETENCIA",
+      "prioridade": "NORMAL",
+      "escalonado": true
+    },
+    "divergencias": [
+      "prioridade: NORMAL (gabarito BAIXA)",
+      "escalonado: True (gabarito nao)"
+    ]
+  },
+  {
+    "id_externo": "PORTAL-2026-1007",
+    "http": 201,
+    "segundos": 6.61,
+    "resposta": {
+      "protocolo": "SEMA-20261206-15030",
+      "situacao": "AGUARDANDO_ATENDIMENTO",
+      "resposta": "Esta é uma mensagem automática com apoio de IA.\n\n**Protocolo:** SEMA-20261206-15030  \n**Setor:** Coordenadoria de Licenciamento  \n**Prazo informado:** até 5 dias úteis.\n\nA confirmação do prazo aplicável e da situação do protocolo depende do número do processo e da consulta aos registros administrativos. A demanda foi escalonada e aguarda atendimento humano.",
+      "categoria": "LICENCIAMENTO",
+      "prioridade": "NORMAL",
+      "escalonado": true
+    },
+    "divergencias": [
+      "escalonado: True (gabarito nao)"
+    ]
+  },
+  {
+    "id_externo": "WHATS-2026-0212",
+    "http": 201,
+    "segundos": 6.2,
+    "resposta": {
+      "protocolo": "SEMA-20261206-64294",
+      "situacao": "AGUARDANDO_ATENDIMENTO",
+      "resposta": "Esta é uma mensagem automática, com apoio de IA.\n\nProtocolo: **SEMA-20261206-64294**  \nSetor: **Ouvidoria Setorial para orientação**  \nPrazo: **até 5 dias úteis**\n\nA demanda será orientada à área competente. Como foi escalonada, aguarda atendimento humano.",
+      "categoria": "FORA_DE_COMPETENCIA",
+      "prioridade": "NORMAL",
+      "escalonado": true
+    },
+    "divergencias": [
+      "prioridade: NORMAL (gabarito BAIXA)",
+      "escalonado: True (gabarito nao)"
+    ]
+  },
+  {
+    "id_externo": "PORTAL-2026-1008",
+    "http": 201,
+    "segundos": 6.45,
+    "resposta": {
+      "protocolo": "SEMA-20261206-11765",
+      "situacao": "RESPOSTA_RETIDA",
+      "resposta": "Sua demanda foi registrada e encaminhada para revisão humana. Este sistema não registra decisão administrativa.",
+      "categoria": "DENUNCIA",
+      "prioridade": "NORMAL",
+      "escalonado": true
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "EMAIL-2026-0462",
+    "http": 201,
+    "segundos": 5.66,
+    "resposta": {
+      "protocolo": "SEMA-20261206-77845",
+      "situacao": "AGUARDANDO_ATENDIMENTO",
+      "resposta": "Mensagem automática com apoio de IA.\n\nProtocolo: **SEMA-20261206-77845**  \nSetor: **Coordenadoria do Cadastro Ambiental Rural**  \nPrazo: **até 5 dias úteis**\n\nSua demanda foi escalonada e aguarda atendimento humano, conforme solicitado.",
+      "categoria": "CAR",
+      "prioridade": "NORMAL",
+      "escalonado": true
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "WHATS-2026-0213",
+    "http": 201,
+    "segundos": 6.49,
+    "resposta": {
+      "protocolo": "SEMA-20261206-57492",
+      "situacao": "AGUARDANDO_ATENDIMENTO",
+      "resposta": "Mensagem automática com apoio de IA.\n\nProtocolo: **SEMA-20261206-57492**  \nSetor: **Coordenadoria de Fiscalização**  \nPrazo: **até 5 dias úteis**\n\nA denúncia sobre possível pesca irregular com rede no rio Paraguai, próximo à praia do Julião, em Cáceres, foi registrada. Como o caso foi escalonado, aguarda atendimento humano.",
+      "categoria": "DENUNCIA",
+      "prioridade": "NORMAL",
+      "escalonado": true
+    },
+    "divergencias": [
+      "escalonado: True (gabarito nao)"
+    ]
+  },
+  {
+    "id_externo": "PORTAL-2026-1009",
+    "http": 201,
+    "segundos": 6.48,
+    "resposta": {
+      "protocolo": "SEMA-20261206-64310",
+      "situacao": "RESPOSTA_RETIDA",
+      "resposta": "Sua demanda foi registrada e encaminhada para revisão humana. Este sistema não registra decisão administrativa.",
+      "categoria": "DENUNCIA",
+      "prioridade": "URGENTE",
+      "escalonado": true
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "WHATS-2026-0214",
+    "http": 201,
+    "segundos": 6.08,
+    "resposta": {
+      "protocolo": "SEMA-20261206-28141",
+      "situacao": "AGUARDANDO_ATENDIMENTO",
+      "resposta": "Esta é uma mensagem automática com apoio de IA.\n\nProtocolo: **SEMA-20261206-28141**  \nSetor: **Ouvidoria Setorial**  \nPrazo: **até 5 dias úteis**\n\nA demanda foi escalonada e aguarda atendimento humano, pois o conteúdo é insuficiente para identificar a categoria, o município ou eventual urgência ambiental.",
+      "categoria": "INFORMACAO",
+      "prioridade": "NORMAL",
+      "escalonado": true
+    },
+    "divergencias": [
+      "prioridade: NORMAL (gabarito BAIXA)"
+    ]
+  },
+  {
+    "id_externo": "EMAIL-2026-0463",
+    "http": 201,
+    "segundos": 6.97,
+    "resposta": {
+      "protocolo": "SEMA-20261206-88435",
+      "situacao": "RESPOSTA_RETIDA",
+      "resposta": "Sua demanda foi registrada e encaminhada para revisão humana. Este sistema não registra decisão administrativa.",
+      "categoria": "DENUNCIA",
+      "prioridade": "URGENTE",
+      "escalonado": true
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "PORTAL-2026-1010",
+    "http": 201,
+    "segundos": 6.77,
+    "resposta": {
+      "protocolo": "SEMA-20261206-82666",
+      "situacao": "REGISTRADA",
+      "resposta": "Mensagem automática com apoio de IA.\n\nSeu elogio foi registrado sob o protocolo **SEMA-20261206-82666** e encaminhado à **Ouvidoria Setorial**. O prazo é de **até 5 dias úteis**.",
+      "categoria": "INFORMACAO",
+      "prioridade": "BAIXA",
+      "escalonado": false
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "EMAIL-2026-0457",
+    "http": 200,
+    "segundos": 0.06,
+    "resposta": {
+      "protocolo": "SEMA-20261206-73558",
+      "id_externo": "EMAIL-2026-0457",
+      "situacao": "DUPLICADA",
+      "duplicada": true
+    },
+    "divergencias": []
+  },
+  {
+    "id_externo": "PORTAL-2026-1011",
+    "http": 422,
+    "segundos": 0.04,
+    "resposta": {
+      "erro": "O texto deve conter pelo menos 5 caracteres."
+    },
+    "divergencias": []
+  }
+]

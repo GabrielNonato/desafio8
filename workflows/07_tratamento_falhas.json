@@ -1,0 +1,95 @@
+{
+  "id": "dfff9cbb-53e8-4908-9fa5-931f83e5bb57",
+  "name": "Desafio 02 - 07 - Tratamento de falhas",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "9c3283bb-7311-4cc7-9e7c-8e697b194c81",
+      "name": "Capturar falha",
+      "type": "n8n-nodes-base.errorTrigger",
+      "typeVersion": 1,
+      "position": [
+        240,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForEachItem",
+        "jsCode": "const e = $json; return { json: { workflow: e.workflow?.name || 'desconhecido', no: e.execution?.lastNodeExecuted || e.node?.name || 'desconhecido', mensagem: e.execution?.error?.message || e.error?.message || 'Falha sem mensagem', execucao_id: String(e.execution?.id || ''), ocorrido_em: new Date().toISOString() } };"
+      },
+      "id": "590fe79a-78eb-412f-98dc-736f95aa07ef",
+      "name": "Normalizar erro",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        500,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "insert",
+        "dataTableId": {
+          "__rl": true,
+          "value": "falhas",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "workflow": "={{ $json.workflow }}",
+            "no": "={{ $json.no }}",
+            "mensagem": "={{ $json.mensagem }}",
+            "execucao_id": "={{ $json.execucao_id }}",
+            "ocorrido_em": "={{ $json.ocorrido_em }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "703e283a-f9db-48c6-b02d-9d4e4bac64a2",
+      "name": "Registrar falha",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        760,
+        300
+      ]
+    }
+  ],
+  "connections": {
+    "Capturar falha": {
+      "main": [
+        [
+          {
+            "node": "Normalizar erro",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Normalizar erro": {
+      "main": [
+        [
+          {
+            "node": "Registrar falha",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Cuiaba"
+  },
+  "versionId": "22c0dbb5-fb2e-4c38-914f-2e622f864ddc",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}

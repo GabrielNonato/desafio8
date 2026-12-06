@@ -1,0 +1,344 @@
+{
+  "id": "cd123be5-0b06-4c96-b424-121255a070ad",
+  "name": "Desafio 02 - 06 - Relatório diário",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "field": "cronExpression",
+              "expression": "0 18 * * *"
+            }
+          ]
+        }
+      },
+      "id": "e324a4bc-2898-4ed1-8c86-5145d35608ee",
+      "name": "Agendar às 18h",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.3,
+      "position": [
+        240,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "return [{ json: { demandas: $input.all().map(item => item.json) } }];"
+      },
+      "id": "66082d19-4e56-4bd8-bac4-1e4ff97ae85b",
+      "name": "Agrupar demandas",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        640,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "demandas",
+          "mode": "name"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "id": "795a1f82-f280-447e-9f63-c71f137e0212",
+      "name": "Ler demandas",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        500,
+        360
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const previous = $items('Agrupar demandas')[0].json; return [{ json: { ...previous, escalonamentos: $input.all().map(item => item.json) } }];"
+      },
+      "id": "4e64c9c4-e78f-4b6a-9c40-8e5fd8a901f5",
+      "name": "Agrupar escalonamentos",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        900,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "escalonamentos",
+          "mode": "name"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "id": "b597c1b7-ecdc-4671-a9c1-bc35f0bb2490",
+      "name": "Ler escalonamentos",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        760,
+        360
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "value": "falhas",
+          "mode": "name"
+        },
+        "returnAll": true,
+        "options": {}
+      },
+      "id": "c1b0dfbb-fef3-4f34-919f-4f64f12537f8",
+      "name": "Ler falhas",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1020,
+        360
+      ],
+      "alwaysOutputData": true
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const cutoff = Date.now() - 24 * 60 * 60 * 1000; const recent = (rows, field) => rows.filter(r => { const t = Date.parse(r[field] || ''); return Number.isFinite(t) && t >= cutoff; }); const demands = recent($items('Agrupar demandas')[0].json.demandas, 'registrado_em'); const escal = recent($items('Agrupar escalonamentos')[0].json.escalonamentos, 'criado_em'); const failures = recent($items('Ler falhas').map(i => i.json), 'ocorrido_em'); const counts = (rows, key) => rows.reduce((a, r) => { const k = r[key] || 'NÃO INFORMADO'; a[k] = (a[k] || 0) + 1; return a; }, {}); const tokens = demands.reduce((s, d) => s + Number(d.tokens_total || 0), 0); const stats = { periodo_horas: 24, demandas: demands.length, por_categoria: counts(demands, 'categoria'), por_prioridade: counts(demands, 'prioridade'), por_situacao: counts(demands, 'situacao'), escalonamentos: escal.length, motivos_escalonamento: counts(escal, 'motivo'), respostas_retidas: demands.filter(d => d.situacao === 'RESPOSTA_RETIDA').length, falhas: failures.length, tokens_totais: tokens, media_tokens_por_demanda: demands.length ? Math.round(tokens / demands.length) : 0 }; return [{ json: { stats } }];"
+      },
+      "id": "65d02dc7-d3d2-48bd-97d9-12764bc3454e",
+      "name": "Calcular indicadores",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1280,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "resource": "chat",
+        "operation": "complete",
+        "chatModel": "gpt-5.6-luna",
+        "prompt": {
+          "messages": [
+              {
+                "role": "system",
+                "content": "Escreva um único parágrafo curto em português resumindo os indicadores recebidos. Não calcule, arredonde, corrija nem invente números; apenas descreva os valores fornecidos. Não inclua dados pessoais."
+              },
+              {
+                "role": "user",
+                "content": "={{ JSON.stringify($json.stats) }}"
+              }
+          ]
+        },
+        "simplifyOutput": false,
+        "options": {}
+      },
+      "id": "3fc728ef-e14a-4c43-b2c8-001f39ebad30",
+      "name": "Redigir síntese",
+      "type": "n8n-nodes-base.openAi",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        360
+      ],
+      "credentials": {
+        "openAiApi": {
+          "id": "s4NCaGLidk53y445",
+          "name": "OpenAI account"
+        }
+      },
+      "retryOnFail": true,
+      "maxTries": 3,
+      "waitBetweenTries": 1000
+    },
+    {
+      "parameters": {
+        "mode": "runOnceForAllItems",
+        "jsCode": "const text = $json.choices?.[0]?.message?.content ?? $json.choices?.[0]?.text; if (typeof text !== 'string' || !text.trim()) throw new Error('O modelo não retornou a síntese do relatório.'); const stats = $items('Calcular indicadores')[0].json.stats; const date = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Cuiaba' }); const markdown = `# Relatório diário — ${date}\\n\\nPeríodo: últimas 24 horas.\\n\\n## Indicadores\\n\\n- Demandas: ${stats.demandas}\\n- Por categoria: ${JSON.stringify(stats.por_categoria)}\\n- Por prioridade: ${JSON.stringify(stats.por_prioridade)}\\n- Por situação: ${JSON.stringify(stats.por_situacao)}\\n- Escalonamentos: ${stats.escalonamentos}\\n- Motivos de escalonamento: ${JSON.stringify(stats.motivos_escalonamento)}\\n- Respostas retidas: ${stats.respostas_retidas}\\n- Falhas: ${stats.falhas}\\n- Tokens totais: ${stats.tokens_totais}\\n- Média de tokens por demanda: ${stats.media_tokens_por_demanda}\\n\\n## Síntese\\n\\n${text.trim()}\\n`; return [{ json: { date, markdown, path: `/home/node/.n8n-files/desafio02/relatorios/relatorio-${date}.md` } }];"
+      },
+      "id": "c5f8ee88-4aeb-4bc7-9e3f-ce46686e9678",
+      "name": "Montar arquivo Markdown",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1800,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "toText",
+        "sourceProperty": "markdown",
+        "binaryPropertyName": "data",
+        "options": {
+          "fileName": "relatorio.md",
+          "encoding": "utf8"
+        }
+      },
+      "id": "8b5a35bf-c2da-439d-813e-3cfa3e808c83",
+      "name": "Converter relatório em arquivo",
+      "type": "n8n-nodes-base.convertToFile",
+      "typeVersion": 1.1,
+      "position": [
+        2060,
+        360
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "write",
+        "fileName": "={{ $items('Montar arquivo Markdown')[0].json.path }}",
+        "dataPropertyName": "data",
+        "options": {}
+      },
+      "id": "9e16f5ec-153f-40c8-80b7-2e523da949f9",
+      "name": "Gravar relatório",
+      "type": "n8n-nodes-base.readWriteFile",
+      "typeVersion": 1.1,
+      "position": [
+        2320,
+        360
+      ]
+    }
+  ],
+  "connections": {
+    "Agendar às 18h": {
+      "main": [
+        [
+          {
+            "node": "Ler demandas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler demandas": {
+      "main": [
+        [
+          {
+            "node": "Agrupar demandas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agrupar demandas": {
+      "main": [
+        [
+          {
+            "node": "Ler escalonamentos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler escalonamentos": {
+      "main": [
+        [
+          {
+            "node": "Agrupar escalonamentos",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Agrupar escalonamentos": {
+      "main": [
+        [
+          {
+            "node": "Ler falhas",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Ler falhas": {
+      "main": [
+        [
+          {
+            "node": "Calcular indicadores",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Calcular indicadores": {
+      "main": [
+        [
+          {
+            "node": "Redigir síntese",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Redigir síntese": {
+      "main": [
+        [
+          {
+            "node": "Montar arquivo Markdown",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Montar arquivo Markdown": {
+      "main": [
+        [
+          {
+            "node": "Converter relatório em arquivo",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Converter relatório em arquivo": {
+      "main": [
+        [
+          {
+            "node": "Gravar relatório",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "timezone": "America/Cuiaba",
+    "errorWorkflow": "dfff9cbb-53e8-4908-9fa5-931f83e5bb57"
+  },
+  "versionId": "b1ea8a13-c0db-4fc6-9d54-837e01f3382c",
+  "meta": {
+    "templateCredsSetupCompleted": true
+  },
+  "tags": []
+}
